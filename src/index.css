@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+/* -------------------- FONTS -------------------- */
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+h1,
+h2 {
+  font-family: "Roboto", sans-serif;
+}
+
+/* -------------------- THEME VARIABLES -------------------- */
+
+:root {
+  --background: 222 47% 11%;
+  --foreground: 210 40% 98%;
+
+  --card: 222 47% 14%;
+  --border: 215 20% 30%;
+
+  --primary: 262 83% 58%;
+  --secondary: 217 32% 17%;
+  --muted: 215 20% 25%;
+  --accent: 280 70% 60%;
+
+
+  --primary: 166 72% 50%;
+  --primary-foreground: 228 12% 8%;
+
+  --card: 228 12% 11%;
+  --card-foreground: 210 20% 92%;
+
+  --popover: 228 12% 11%;
+  --popover-foreground: 210 20% 92%;
+
+  --primary: 166 72% 50%;
+  --primary-foreground: 228 12% 8%;
+
+  --secondary: 228 12% 16%;
+  --secondary-foreground: 210 20% 85%;
+
+  --muted: 228 10% 18%;
+  --muted-foreground: 215 12% 55%;
+
+  --accent: 262 60% 58%;
+  --accent-foreground: 210 20% 95%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 228 10% 18%;
+  --input: 228 10% 18%;
+  --ring: 166 72% 50%;
+
+  --radius: 0.75rem;
+
+  --cert-glow-1: 166 72% 50%;
+  --cert-glow-2: 262 60% 58%;
+  --cert-surface: 228 14% 13%;
+  --cert-surface-hover: 228 14% 16%;
+  --cert-badge: 45 93% 58%;
+
+  --sidebar-background: 228 12% 8%;
+  --sidebar-foreground: 210 20% 92%;
+  --sidebar-primary: 166 72% 50%;
+  --sidebar-primary-foreground: 228 12% 8%;
+  --sidebar-accent: 228 12% 16%;
+  --sidebar-accent-foreground: 210 20% 92%;
+  --sidebar-border: 228 10% 18%;
+  --sidebar-ring: 166 72% 50%;
+
+
+
+}
+
+/* -------------------- CUSTOM UTILITIES -------------------- */
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(-45deg, #302b63, #00bf8f, #1cd8d2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Gradient background */
+.gradient-bg {
+  background: linear-gradient(-45deg, #302b63, #00bf8f, #1cd8d2);
+}
+
+/* Glow effect */
+.glow {
+  box-shadow: 0 0 40px rgba(0, 191, 143, 0.4);
+}
+
+
+@layer utilities {
+  .gradient-border {
+    position: relative;
+    background: hsl(var(--cert-surface));
+    border-radius: var(--radius);
+  }
+
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg,
+        hsl(var(--cert-glow-1) / 0.3),
+        hsl(var(--cert-glow-2) / 0.2),
+        hsl(var(--cert-glow-1) / 0.1));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    transition: all 0.4s ease-out;
+  }
+
+  .gradient-border:hover::before {
+    padding: 1.5px;
+    background: linear-gradient(135deg,
+        hsl(var(--cert-glow-1) / 0.7),
+        hsl(var(--cert-glow-2) / 0.5),
+        hsl(var(--cert-glow-1) / 0.3));
+  }
+
+  .cert-glow {
+    box-shadow: 0 0 0 0 hsl(var(--cert-glow-1) / 0);
+    transition: box-shadow 0.4s ease-out;
+  }
+
+  .cert-glow:hover {
+    box-shadow:
+      0 12px 40px hsl(var(--cert-glow-1) / 0.18),
+      0 4px 12px hsl(var(--cert-glow-2) / 0.12);
+  }
+
+  .perspective-\[800px\] {
+    perspective: 800px;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
